@@ -2,231 +2,176 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101820">
-<title>Forex Bot V1</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>Forex Bot V2</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#07111f;
+  color:#f8fafc;
+  font-family:Arial,sans-serif;
 }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #0b1117;
-  color: #f1f5f9;
+header{
+  padding:17px;
+  background:#0b1727;
+  border-bottom:1px solid #1e293b;
+  position:sticky;
+  top:0;
+  z-index:20;
 }
-
-header {
-  background: #101820;
-  padding: 18px 16px;
-  border-bottom: 1px solid #26313a;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+h1{margin:0;font-size:22px}
+.sub{color:#94a3b8;font-size:12px;margin-top:5px}
+.wrap{max-width:760px;margin:auto;padding:14px}
+.card{
+  background:#0d1928;
+  border:1px solid #1e293b;
+  border-radius:15px;
+  padding:15px;
+  margin-bottom:14px;
 }
-
-.header-title {
-  font-size: 23px;
-  font-weight: bold;
+.title{
+  font-weight:bold;
+  margin-bottom:12px;
 }
-
-.header-sub {
-  color: #94a3b8;
-  font-size: 13px;
-  margin-top: 4px;
+select,button{
+  width:100%;
+  padding:13px;
+  border:0;
+  border-radius:10px;
+  font-size:14px;
 }
-
-.container {
-  padding: 14px;
-  max-width: 700px;
-  margin: auto;
+select{
+  background:#172337;
+  color:#fff;
+  outline:none;
 }
-
-.card {
-  background: #111a22;
-  border: 1px solid #26313a;
-  border-radius: 14px;
-  padding: 15px;
-  margin-bottom: 14px;
+button{
+  background:#2563eb;
+  color:#fff;
+  font-weight:bold;
+  margin-top:9px;
 }
-
-.card-title {
-  font-size: 15px;
-  font-weight: bold;
-  margin-bottom: 12px;
+button.secondary{background:#172337}
+button.red{background:#7f1d1d}
+.controls{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
 }
-
-select,
-button {
-  width: 100%;
-  border: 0;
-  border-radius: 10px;
-  padding: 13px;
-  font-size: 15px;
+.controls button{margin:0}
+.price{
+  text-align:center;
+  padding:10px;
 }
-
-select {
-  background: #1b2731;
-  color: white;
-  outline: none;
+.pair{
+  color:#94a3b8;
+  font-size:13px;
 }
-
-button {
-  background: #2563eb;
-  color: white;
-  font-weight: bold;
-  margin-top: 10px;
-  cursor: pointer;
+.bigprice{
+  font-size:31px;
+  font-weight:bold;
+  margin:6px;
 }
-
-button:active {
-  transform: scale(.98);
+.live{
+  font-size:12px;
+  color:#22c55e;
 }
-
-button.secondary {
-  background: #1b2731;
+canvas{
+  width:100%;
+  height:280px;
+  background:#091321;
+  border-radius:10px;
+  display:block;
 }
-
-button.danger {
-  background: #7f1d1d;
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
 }
-
-.price-box {
-  text-align: center;
-  padding: 10px 0;
+.stat{
+  background:#172337;
+  padding:12px;
+  border-radius:10px;
 }
-
-.pair {
-  color: #94a3b8;
-  font-size: 14px;
+.label{
+  color:#94a3b8;
+  font-size:11px;
 }
-
-.price {
-  font-size: 32px;
-  font-weight: bold;
-  margin: 7px 0;
+.value{
+  font-weight:bold;
+  margin-top:5px;
+  font-size:16px;
 }
-
-.change {
-  font-size: 14px;
+.signal{
+  text-align:center;
+  background:#172337;
+  border-radius:13px;
+  padding:20px;
 }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+.signalName{
+  font-size:31px;
+  font-weight:bold;
 }
-
-.stat {
-  background: #18232d;
-  border-radius: 10px;
-  padding: 12px;
+.buy{color:#22c55e}
+.sell{color:#ef4444}
+.wait{color:#facc15}
+.confidence{
+  margin-top:9px;
+  color:#cbd5e1;
 }
-
-.stat-label {
-  color: #94a3b8;
-  font-size: 12px;
+.bar{
+  height:9px;
+  background:#263449;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:10px;
 }
-
-.stat-value {
-  font-size: 17px;
-  font-weight: bold;
-  margin-top: 5px;
+.fill{
+  height:100%;
+  width:0%;
+  background:#2563eb;
 }
-
-.signal {
-  text-align: center;
-  padding: 20px;
-  border-radius: 12px;
-  background: #18232d;
+.level{
+  display:flex;
+  justify-content:space-between;
+  padding:9px 0;
+  border-bottom:1px solid #1e293b;
 }
-
-.signal-name {
-  font-size: 30px;
-  font-weight: bold;
+.level:last-child{border:0}
+.tradegrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
 }
-
-.signal-text {
-  color: #94a3b8;
-  margin-top: 5px;
+.tradegrid button{margin:0}
+.history{
+  border-bottom:1px solid #1e293b;
+  padding:10px 0;
 }
-
-.buy {
-  color: #22c55e;
+.history:last-child{border:0}
+.hrow{
+  display:flex;
+  justify-content:space-between;
+  font-weight:bold;
 }
-
-.sell {
-  color: #ef4444;
+.small{
+  color:#94a3b8;
+  font-size:11px;
+  margin-top:4px;
 }
-
-.wait {
-  color: #facc15;
+.note{
+  color:#facc15;
+  font-size:11px;
+  line-height:1.5;
 }
-
-.level {
-  display: flex;
-  justify-content: space-between;
-  padding: 9px 0;
-  border-bottom: 1px solid #26313a;
-}
-
-.level:last-child {
-  border-bottom: 0;
-}
-
-.level span:first-child {
-  color: #94a3b8;
-}
-
-.trade-buttons {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.trade-buttons button {
-  margin-top: 0;
-}
-
-.history-item {
-  padding: 11px 0;
-  border-bottom: 1px solid #26313a;
-}
-
-.history-item:last-child {
-  border-bottom: 0;
-}
-
-.history-top {
-  display: flex;
-  justify-content: space-between;
-  font-weight: bold;
-}
-
-.history-small {
-  color: #94a3b8;
-  font-size: 12px;
-  margin-top: 4px;
-}
-
-.footer {
-  text-align: center;
-  color: #64748b;
-  font-size: 11px;
-  padding: 20px 10px;
-}
-
-.warning {
-  background: #332b12;
-  border: 1px solid #66551a;
-  color: #fde68a;
-  padding: 12px;
-  border-radius: 10px;
-  font-size: 12px;
-  line-height: 1.5;
-  margin-bottom: 14px;
+.footer{
+  text-align:center;
+  color:#64748b;
+  font-size:11px;
+  padding:15px;
 }
 </style>
 </head>
@@ -234,20 +179,23 @@ button.danger {
 <body>
 
 <header>
-  <div class="header-title">🤖 Forex Bot V1</div>
-  <div class="header-sub">Market Analyzer • Paper Trading</div>
+  <h1>🤖 Forex Bot V2</h1>
+  <div class="sub">Market Analyzer • Paper Trading</div>
 </header>
 
-<div class="container">
+<div class="wrap">
 
-  <div class="warning">
-    ⚠️ V1 is a simulation. Prices are generated for testing and are NOT
-    live market prices. No real trades or real money are used.
+<div class="card">
+  <div class="note">
+    ⚠️ Educational simulation. V2 does not use real broker funds and does
+    not execute real-money trades.
   </div>
+</div>
 
-  <div class="card">
-    <div class="card-title">Market</div>
+<div class="card">
+  <div class="title">Market</div>
 
+  <div class="controls">
     <select id="pair">
       <option value="EURUSD">EUR/USD</option>
       <option value="GBPUSD">GBP/USD</option>
@@ -255,705 +203,757 @@ button.danger {
       <option value="XAUUSD">XAU/USD</option>
     </select>
 
-    <button onclick="analyzeMarket()">🔎 Analyze Market</button>
+    <select id="timeframe">
+      <option value="1m">1 Minute</option>
+      <option value="5m">5 Minutes</option>
+      <option value="15m">15 Minutes</option>
+      <option value="1h">1 Hour</option>
+      <option value="4h">4 Hours</option>
+    </select>
   </div>
 
-  <div class="card">
-    <div class="price-box">
-      <div class="pair" id="pairName">EUR/USD</div>
-      <div class="price" id="price">1.08500</div>
-      <div class="change" id="change">Simulation price</div>
+  <button onclick="analyze()">🔎 Analyze Market</button>
+</div>
+
+<div class="card price">
+  <div class="pair" id="pairText">EUR/USD</div>
+  <div class="bigprice" id="price">1.08500</div>
+  <div class="live">● SIMULATION</div>
+</div>
+
+<div class="card">
+  <div class="title">Price Chart</div>
+  <canvas id="chart"></canvas>
+</div>
+
+<div class="card">
+  <div class="title">Technical Analysis</div>
+
+  <div class="grid">
+
+    <div class="stat">
+      <div class="label">EMA 20</div>
+      <div class="value" id="ema20">-</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">EMA 50</div>
+      <div class="value" id="ema50">-</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">RSI 14</div>
+      <div class="value" id="rsi">-</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">MACD</div>
+      <div class="value" id="macd">-</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">ATR</div>
+      <div class="value" id="atr">-</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">Trend</div>
+      <div class="value" id="trend">-</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="card">
+  <div class="title">🤖 Bot Decision</div>
+
+  <div class="signal">
+    <div id="signal" class="signalName wait">WAIT</div>
+
+    <div id="reason" class="confidence">
+      Analyze the market to calculate a signal.
+    </div>
+
+    <div class="confidence">
+      Confidence: <strong id="confidence">0%</strong>
+    </div>
+
+    <div class="bar">
+      <div id="confidenceBar" class="fill"></div>
     </div>
   </div>
+</div>
 
-  <div class="card">
-    <div class="card-title">Indicators</div>
+<div class="card">
+  <div class="title">Trade Levels</div>
 
-    <div class="grid">
-
-      <div class="stat">
-        <div class="stat-label">EMA 20</div>
-        <div class="stat-value" id="ema20">-</div>
-      </div>
-
-      <div class="stat">
-        <div class="stat-label">EMA 50</div>
-        <div class="stat-value" id="ema50">-</div>
-      </div>
-
-      <div class="stat">
-        <div class="stat-label">RSI 14</div>
-        <div class="stat-value" id="rsi">-</div>
-      </div>
-
-      <div class="stat">
-        <div class="stat-label">MACD</div>
-        <div class="stat-value" id="macd">-</div>
-      </div>
-
-      <div class="stat">
-        <div class="stat-label">ATR 14</div>
-        <div class="stat-value" id="atr">-</div>
-      </div>
-
-      <div class="stat">
-        <div class="stat-label">Trend</div>
-        <div class="stat-value" id="trend">-</div>
-      </div>
-
-    </div>
+  <div class="level">
+    <span>Entry</span>
+    <strong id="entry">-</strong>
   </div>
 
-  <div class="card">
-    <div class="card-title">Bot Signal</div>
-
-    <div class="signal">
-      <div class="signal-name wait" id="signal">WAIT</div>
-      <div class="signal-text" id="signalReason">
-        Analyze the market to generate a signal.
-      </div>
-    </div>
+  <div class="level">
+    <span>Stop Loss</span>
+    <strong id="sl">-</strong>
   </div>
 
-  <div class="card">
-    <div class="card-title">Trade Levels</div>
-
-    <div class="level">
-      <span>Entry</span>
-      <strong id="entry">-</strong>
-    </div>
-
-    <div class="level">
-      <span>Stop Loss</span>
-      <strong id="stopLoss">-</strong>
-    </div>
-
-    <div class="level">
-      <span>Take Profit</span>
-      <strong id="takeProfit">-</strong>
-    </div>
-
-    <div class="level">
-      <span>Risk / Reward</span>
-      <strong id="rr">-</strong>
-    </div>
+  <div class="level">
+    <span>Take Profit</span>
+    <strong id="tp">-</strong>
   </div>
 
-  <div class="card">
-    <div class="card-title">Paper Trading</div>
+  <div class="level">
+    <span>Risk / Reward</span>
+    <strong>1 : 2</strong>
+  </div>
+</div>
 
-    <div class="grid">
+<div class="card">
+  <div class="title">💵 Paper Account</div>
 
-      <div class="stat">
-        <div class="stat-label">Demo Balance</div>
-        <div class="stat-value" id="balance">$10,000.00</div>
-      </div>
+  <div class="grid">
 
-      <div class="stat">
-        <div class="stat-label">Open Trade</div>
-        <div class="stat-value" id="openTrade">None</div>
-      </div>
-
+    <div class="stat">
+      <div class="label">Balance</div>
+      <div class="value" id="balance">$10,000.00</div>
     </div>
 
-    <div class="trade-buttons">
-      <button onclick="openPaperTrade('BUY')">📈 Paper BUY</button>
-      <button onclick="openPaperTrade('SELL')">📉 Paper SELL</button>
+    <div class="stat">
+      <div class="label">Trades</div>
+      <div class="value" id="trades">0</div>
     </div>
 
-    <button class="secondary" onclick="closePaperTrade()">
-      Close Paper Trade
-    </button>
-
-    <button class="danger" onclick="resetBot()">
-      Reset Demo Account
-    </button>
-  </div>
-
-  <div class="card">
-    <div class="card-title">Trade History</div>
-    <div id="history">
-      No trades yet.
+    <div class="stat">
+      <div class="label">Wins</div>
+      <div class="value" id="wins">0</div>
     </div>
+
+    <div class="stat">
+      <div class="label">Losses</div>
+      <div class="value" id="losses">0</div>
+    </div>
+
   </div>
 
-  <div class="footer">
-    Forex Bot V1 • Educational paper-trading prototype
+  <div class="tradegrid" style="margin-top:10px">
+    <button onclick="paperTrade('BUY')">📈 Paper BUY</button>
+    <button onclick="paperTrade('SELL')">📉 Paper SELL</button>
   </div>
+
+  <button class="secondary" onclick="closeTrade()">
+    Close Open Trade
+  </button>
+
+  <button class="red" onclick="resetBot()">
+    Reset Demo Account
+  </button>
+</div>
+
+<div class="card">
+  <div class="title">📒 Trade History</div>
+  <div id="history">No trades yet.</div>
+</div>
+
+<div class="footer">
+  Forex Bot V2 • Paper Trading Prototype
+</div>
 
 </div>
 
 <script>
 
+const prices = {
+  EURUSD:1.08500,
+  GBPUSD:1.27000,
+  USDJPY:150.000,
+  XAUUSD:2350.00
+};
+
+const digits = {
+  EURUSD:5,
+  GBPUSD:5,
+  USDJPY:3,
+  XAUUSD:2
+};
+
+let marketData = [];
+let currentPrice = 1.08500;
+
 let balance = 10000;
 let openTrade = null;
 let history = [];
 
-let prices = {
-  EURUSD: 1.08500,
-  GBPUSD: 1.27000,
-  USDJPY: 150.000,
-  XAUUSD: 2350.00
+let stats = {
+  wins:0,
+  losses:0
 };
 
-let decimals = {
-  EURUSD: 5,
-  GBPUSD: 5,
-  USDJPY: 3,
-  XAUUSD: 2
-};
-
-function randomWalk(value, pair) {
-
-  let volatility = {
-    EURUSD: 0.0008,
-    GBPUSD: 0.0010,
-    USDJPY: 0.08,
-    XAUUSD: 2.5
-  };
-
-  let movement =
-    (Math.random() - 0.5) * volatility[pair];
-
-  return value + movement;
+function decimals(pair){
+  return digits[pair];
 }
 
-function generatePrices(pair) {
+function format(value,pair){
+  return Number(value).toFixed(decimals(pair));
+}
 
-  let start = prices[pair];
-  let data = [];
+function volatility(pair){
 
-  for (let i = 0; i < 150; i++) {
+  if(pair==="XAUUSD") return 5;
+  if(pair==="USDJPY") return .15;
+  if(pair==="GBPUSD") return .002;
+  return .0015;
+}
 
-    let movement =
-      (Math.random() - 0.5) *
-      (pair === "XAUUSD" ? 5 :
-       pair === "USDJPY" ? 0.15 : 0.002);
+function generateMarket(pair){
 
-    start += movement;
+  let value = prices[pair];
 
-    data.push(start);
+  let data=[];
+
+  for(let i=0;i<180;i++){
+
+    value +=
+      (Math.random()-.5) *
+      volatility(pair);
+
+    if(value<=0) value=prices[pair];
+
+    data.push(value);
   }
 
-  prices[pair] = start;
+  prices[pair]=value;
 
   return data;
 }
 
-function ema(data, period) {
+function EMA(data,period){
 
-  if (data.length < period) {
-    return data[data.length - 1];
-  }
+  let multiplier=2/(period+1);
 
-  let multiplier = 2 / (period + 1);
+  let result=data[0];
 
-  let result = data[0];
+  for(let i=1;i<data.length;i++){
 
-  for (let i = 1; i < data.length; i++) {
     result =
-      ((data[i] - result) * multiplier) + result;
+      (data[i]-result) *
+      multiplier +
+      result;
   }
 
   return result;
 }
 
-function rsi(data, period = 14) {
+function RSI(data,period=14){
 
-  if (data.length <= period) return 50;
+  let gains=0;
+  let losses=0;
 
-  let gains = 0;
-  let losses = 0;
-
-  for (let i = data.length - period; i < data.length; i++) {
-
-    let difference =
-      data[i] - data[i - 1];
-
-    if (difference >= 0) {
-      gains += difference;
-    } else {
-      losses += Math.abs(difference);
-    }
-  }
-
-  if (losses === 0) return 100;
-
-  let rs = gains / losses;
-
-  return 100 - (100 / (1 + rs));
-}
-
-function macd(data) {
-
-  let fast = ema(data, 12);
-  let slow = ema(data, 26);
-
-  return fast - slow;
-}
-
-function atr(data, period = 14) {
-
-  if (data.length < period + 1) {
-    return Math.abs(data[data.length - 1] - data[0]);
-  }
-
-  let total = 0;
-
-  for (
-    let i = data.length - period;
-    i < data.length;
+  for(
+    let i=data.length-period;
+    i<data.length;
     i++
-  ) {
+  ){
 
-    total += Math.abs(
-      data[i] - data[i - 1]
-    );
+    let change=
+      data[i]-data[i-1];
+
+    if(change>=0)
+      gains+=change;
+    else
+      losses+=Math.abs(change);
   }
 
-  return total / period;
+  if(losses===0) return 100;
+
+  let rs=gains/losses;
+
+  return 100-(100/(1+rs));
 }
 
-function formatPrice(value, pair) {
+function MACD(data){
 
-  return value.toFixed(decimals[pair]);
+  return EMA(data,12)-EMA(data,26);
 }
 
-function analyzeMarket() {
+function ATR(data,period=14){
 
-  let pair = document.getElementById("pair").value;
+  let total=0;
 
-  let data = generatePrices(pair);
+  for(
+    let i=data.length-period;
+    i<data.length;
+    i++
+  ){
 
-  let current =
-    data[data.length - 1];
-
-  let ema20 =
-    ema(data, 20);
-
-  let ema50 =
-    ema(data, 50);
-
-  let rsiValue =
-    rsi(data);
-
-  let macdValue =
-    macd(data);
-
-  let atrValue =
-    atr(data);
-
-  let bullish =
-    ema20 > ema50;
-
-  let bearish =
-    ema20 < ema50;
-
-  let signal = "WAIT";
-  let reason = "Indicators are mixed.";
-
-  /*
-    Simple educational strategy:
-
-    BUY:
-    EMA20 > EMA50
-    RSI between 50 and 70
-    MACD positive
-
-    SELL:
-    EMA20 < EMA50
-    RSI between 30 and 50
-    MACD negative
-  */
-
-  if (
-    bullish &&
-    rsiValue >= 50 &&
-    rsiValue <= 70 &&
-    macdValue > 0
-  ) {
-
-    signal = "BUY";
-
-    reason =
-      "Bullish EMA trend with positive MACD and supportive RSI.";
-
-  } else if (
-    bearish &&
-    rsiValue >= 30 &&
-    rsiValue <= 50 &&
-    macdValue < 0
-  ) {
-
-    signal = "SELL";
-
-    reason =
-      "Bearish EMA trend with negative MACD and supportive RSI.";
-
-  } else {
-
-    signal = "WAIT";
-
-    reason =
-      "The indicators do not agree strongly enough.";
-
+    total+=
+      Math.abs(data[i]-data[i-1]);
   }
 
-  let stopDistance =
-    atrValue * 1.5;
-
-  let targetDistance =
-    atrValue * 3;
-
-  let stopLoss;
-  let takeProfit;
-
-  if (signal === "BUY") {
-
-    stopLoss =
-      current - stopDistance;
-
-    takeProfit =
-      current + targetDistance;
-
-  } else if (signal === "SELL") {
-
-    stopLoss =
-      current + stopDistance;
-
-    takeProfit =
-      current - targetDistance;
-
-  } else {
-
-    stopLoss = current - stopDistance;
-
-    takeProfit = current + targetDistance;
-
-  }
-
-  document.getElementById("pairName").textContent =
-    pair.substring(0,3) + "/" + pair.substring(3);
-
-  document.getElementById("price").textContent =
-    formatPrice(current, pair);
-
-  document.getElementById("ema20").textContent =
-    formatPrice(ema20, pair);
-
-  document.getElementById("ema50").textContent =
-    formatPrice(ema50, pair);
-
-  document.getElementById("rsi").textContent =
-    rsiValue.toFixed(2);
-
-  document.getElementById("macd").textContent =
-    macdValue.toFixed(6);
-
-  document.getElementById("atr").textContent =
-    atrValue.toFixed(6);
-
-  document.getElementById("trend").textContent =
-    bullish ? "BULLISH" :
-    bearish ? "BEARISH" :
-    "NEUTRAL";
-
-  let signalElement =
-    document.getElementById("signal");
-
-  signalElement.textContent =
-    signal;
-
-  signalElement.className =
-    "signal-name " +
-    signal.toLowerCase();
-
-  document.getElementById("signalReason").textContent =
-    reason;
-
-  document.getElementById("entry").textContent =
-    formatPrice(current, pair);
-
-  document.getElementById("stopLoss").textContent =
-    formatPrice(stopLoss, pair);
-
-  document.getElementById("takeProfit").textContent =
-    formatPrice(takeProfit, pair);
-
-  document.getElementById("rr").textContent =
-    "1 : 2";
-
-  prices[pair] = current;
-
+  return total/period;
 }
 
-function openPaperTrade(type) {
+function analyze(){
 
-  if (openTrade) {
-
-    alert("You already have an open paper trade.");
-
-    return;
-  }
-
-  let pair =
+  let pair=
     document.getElementById("pair").value;
 
-  let entry =
-    prices[pair];
+  let timeframe=
+    document.getElementById("timeframe").value;
 
-  if (!entry) {
+  marketData=
+    generateMarket(pair);
 
-    analyzeMarket();
+  currentPrice=
+    marketData[marketData.length-1];
 
-    entry =
-      prices[pair];
+  let e20=EMA(marketData,20);
+  let e50=EMA(marketData,50);
+  let rsi=RSI(marketData);
+  let macd=MACD(marketData);
+  let atr=ATR(marketData);
+
+  let score=0;
+
+  if(e20>e50) score+=1;
+  if(e20<e50) score-=1;
+
+  if(rsi>50 && rsi<70) score+=1;
+  if(rsi<50 && rsi>30) score-=1;
+
+  if(macd>0) score+=1;
+  if(macd<0) score-=1;
+
+  let signal="WAIT";
+
+  if(score>=2)
+    signal="BUY";
+
+  else if(score<=-2)
+    signal="SELL";
+
+  let confidence=
+    Math.round(
+      Math.min(
+        95,
+        50+(Math.abs(score)*15)
+      )
+    );
+
+  let trend=
+    e20>e50 ? "BULLISH" :
+    e20<e50 ? "BEARISH" :
+    "NEUTRAL";
+
+  let reason;
+
+  if(signal==="BUY")
+    reason=
+      "Multiple bullish indicators agree.";
+
+  else if(signal==="SELL")
+    reason=
+      "Multiple bearish indicators agree.";
+
+  else
+    reason=
+      "Indicators are mixed. Waiting for confirmation.";
+
+  let stop;
+  let target;
+
+  if(signal==="BUY"){
+
+    stop=
+      currentPrice-(atr*1.5);
+
+    target=
+      currentPrice+(atr*3);
+
+  }else if(signal==="SELL"){
+
+    stop=
+      currentPrice+(atr*1.5);
+
+    target=
+      currentPrice-(atr*3);
+
+  }else{
+
+    stop=
+      currentPrice-(atr*1.5);
+
+    target=
+      currentPrice+(atr*3);
   }
 
-  let data =
-    generatePrices(pair);
+  document.getElementById("pairText").textContent=
+    pair.substring(0,3)+"/"+pair.substring(3);
 
-  let atrValue =
-    atr(data);
+  document.getElementById("price").textContent=
+    format(currentPrice,pair);
 
-  let stopDistance =
-    atrValue * 1.5;
+  document.getElementById("ema20").textContent=
+    format(e20,pair);
 
-  let targetDistance =
-    atrValue * 3;
+  document.getElementById("ema50").textContent=
+    format(e50,pair);
 
-  let stopLoss;
-  let takeProfit;
+  document.getElementById("rsi").textContent=
+    rsi.toFixed(2);
 
-  if (type === "BUY") {
+  document.getElementById("macd").textContent=
+    macd.toFixed(6);
 
-    stopLoss =
-      entry - stopDistance;
+  document.getElementById("atr").textContent=
+    atr.toFixed(6);
 
-    takeProfit =
-      entry + targetDistance;
+  document.getElementById("trend").textContent=
+    trend+" • "+timeframe;
 
-  } else {
+  let signalEl=
+    document.getElementById("signal");
 
-    stopLoss =
-      entry + stopDistance;
+  signalEl.textContent=
+    signal;
 
-    takeProfit =
-      entry - targetDistance;
-  }
+  signalEl.className=
+    "signalName "+signal.toLowerCase();
 
-  openTrade = {
+  document.getElementById("reason").textContent=
+    reason;
 
-    type: type,
-    pair: pair,
-    entry: entry,
-    stopLoss: stopLoss,
-    takeProfit: takeProfit,
-    time: new Date().toLocaleString()
+  document.getElementById("confidence").textContent=
+    confidence+"%";
 
-  };
+  document.getElementById("confidenceBar").style.width=
+    confidence+"%";
 
-  document.getElementById("openTrade").textContent =
-    type + " " + pair;
+  document.getElementById("entry").textContent=
+    format(currentPrice,pair);
 
-  alert(
-    "Paper " + type +
-    " opened at " +
-    formatPrice(entry, pair)
+  document.getElementById("sl").textContent=
+    format(stop,pair);
+
+  document.getElementById("tp").textContent=
+    format(target,pair);
+
+  drawChart(marketData,pair);
+}
+
+function drawChart(data,pair){
+
+  let canvas=
+    document.getElementById("chart");
+
+  let ctx=
+    canvas.getContext("2d");
+
+  let ratio=
+    window.devicePixelRatio || 1;
+
+  let width=
+    canvas.clientWidth;
+
+  let height=
+    canvas.clientHeight;
+
+  canvas.width=
+    width*ratio;
+
+  canvas.height=
+    height*ratio;
+
+  ctx.setTransform(
+    ratio,0,0,ratio,0,0
+  );
+
+  ctx.clearRect(0,0,width,height);
+
+  let min=Math.min(...data);
+  let max=Math.max(...data);
+
+  let range=max-min || 1;
+
+  let pad=12;
+
+  ctx.beginPath();
+
+  data.forEach((value,i)=>{
+
+    let x=
+      pad+
+      i*
+      ((width-pad*2)/(data.length-1));
+
+    let y=
+      height-pad-
+      ((value-min)/range)*
+      (height-pad*2);
+
+    if(i===0)
+      ctx.moveTo(x,y);
+    else
+      ctx.lineTo(x,y);
+  });
+
+  ctx.strokeStyle="#60a5fa";
+  ctx.lineWidth=2;
+  ctx.stroke();
+
+  ctx.fillStyle="#94a3b8";
+  ctx.font="10px Arial";
+
+  ctx.fillText(
+    format(max,pair),
+    8,
+    14
+  );
+
+  ctx.fillText(
+    format(min,pair),
+    8,
+    height-5
   );
 }
 
-function closePaperTrade() {
+function paperTrade(type){
 
-  if (!openTrade) {
+  if(openTrade){
 
-    alert("There is no open paper trade.");
+    alert(
+      "You already have an open paper trade."
+    );
 
     return;
   }
 
-  let pair =
-    openTrade.pair;
+  let pair=
+    document.getElementById("pair").value;
 
-  let current =
-    randomWalk(prices[pair], pair);
+  if(!marketData.length)
+    analyze();
 
-  prices[pair] =
-    current;
+  currentPrice=
+    prices[pair];
+
+  openTrade={
+    type:type,
+    pair:pair,
+    entry:currentPrice,
+    time:new Date().toLocaleString()
+  };
+
+  alert(
+    "Paper "+type+
+    " opened at "+
+    format(currentPrice,pair)
+  );
+}
+
+function closeTrade(){
+
+  if(!openTrade){
+
+    alert("No open paper trade.");
+
+    return;
+  }
+
+  let pair=openTrade.pair;
+
+  let move=
+    (Math.random()-.5)*
+    volatility(pair)*4;
+
+  let exit=
+    openTrade.entry+move;
 
   let difference;
 
-  if (openTrade.type === "BUY") {
+  if(openTrade.type==="BUY")
+    difference=
+      exit-openTrade.entry;
+  else
+    difference=
+      openTrade.entry-exit;
 
-    difference =
-      current - openTrade.entry;
+  let profit=
+    difference*1000;
 
-  } else {
+  balance+=profit;
 
-    difference =
-      openTrade.entry - current;
-  }
-
-  /*
-    Demo position size:
-    $1,000 notional for simple simulation.
-  */
-
-  let multiplier =
-    pair === "USDJPY" ? 0.01 : 1;
-
-  let profit =
-    difference * 1000 * multiplier;
-
-  balance += profit;
+  if(profit>=0)
+    stats.wins++;
+  else
+    stats.losses++;
 
   history.unshift({
 
-    pair: pair,
-    type: openTrade.type,
-    entry: openTrade.entry,
-    exit: current,
-    profit: profit,
-    time: new Date().toLocaleString()
-
+    pair:pair,
+    type:openTrade.type,
+    entry:openTrade.entry,
+    exit:exit,
+    profit:profit,
+    time:new Date().toLocaleString()
   });
 
-  openTrade = null;
+  openTrade=null;
 
-  document.getElementById("openTrade").textContent =
-    "None";
-
-  updateBalance();
+  updateStats();
 
   renderHistory();
+
+  document.getElementById("openTrade");
+
+  alert(
+    "Trade closed.\n"+
+    "Result: "+
+    (profit>=0?"+":"")+
+    "$"+profit.toFixed(2)
+  );
 }
 
-function updateBalance() {
+function updateStats(){
 
-  document.getElementById("balance").textContent =
-    "$" +
+  document.getElementById("balance").textContent=
+    "$"+
     balance.toLocaleString(
       undefined,
       {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
       }
     );
+
+  document.getElementById("trades").textContent=
+    history.length;
+
+  document.getElementById("wins").textContent=
+    stats.wins;
+
+  document.getElementById("losses").textContent=
+    stats.losses;
 }
 
-function renderHistory() {
+function renderHistory(){
 
-  let container =
+  let box=
     document.getElementById("history");
 
-  if (history.length === 0) {
+  if(!history.length){
 
-    container.textContent =
+    box.textContent=
       "No trades yet.";
 
     return;
   }
 
-  container.innerHTML = "";
+  box.innerHTML="";
 
-  history.forEach(function(trade) {
+  history.forEach(t=>{
 
-    let item =
+    let div=
       document.createElement("div");
 
-    item.className =
-      "history-item";
+    div.className=
+      "history";
 
-    let profitClass =
-      trade.profit >= 0 ?
-      "buy" :
-      "sell";
+    let cls=
+      t.profit>=0 ? "buy":"sell";
 
-    item.innerHTML = `
+    div.innerHTML=`
 
-      <div class="history-top">
+      <div class="hrow">
 
         <span>
-          ${trade.type} ${trade.pair}
+          ${t.type} ${t.pair}
         </span>
 
-        <span class="${profitClass}">
-          ${trade.profit >= 0 ? "+" : ""}
-          $${trade.profit.toFixed(2)}
+        <span class="${cls}">
+          ${t.profit>=0?"+":""}$
+          ${t.profit.toFixed(2)}
         </span>
 
       </div>
 
-      <div class="history-small">
-
-        Entry:
-        ${trade.entry.toFixed(
-          decimals[trade.pair]
-        )}
-
-        • Exit:
-        ${trade.exit.toFixed(
-          decimals[trade.pair]
-        )}
-
+      <div class="small">
+        Entry: ${format(t.entry,t.pair)}
+        • Exit: ${format(t.exit,t.pair)}
       </div>
 
-      <div class="history-small">
-        ${trade.time}
+      <div class="small">
+        ${t.time}
       </div>
-
     `;
 
-    container.appendChild(item);
-
+    box.appendChild(div);
   });
 }
 
-function resetBot() {
+function resetBot(){
 
-  let confirmed =
-    confirm(
-      "Reset the demo account and delete trade history?"
-    );
+  if(!confirm(
+    "Reset demo balance and trade history?"
+  )) return;
 
-  if (!confirmed) return;
+  balance=10000;
+  openTrade=null;
+  history=[];
+  stats={
+    wins:0,
+    losses:0
+  };
 
-  balance = 10000;
-  openTrade = null;
-  history = [];
-
-  document.getElementById("openTrade").textContent =
-    "None";
-
-  updateBalance();
-
+  updateStats();
   renderHistory();
 
-  document.getElementById("signal").textContent =
+  document.getElementById("signal").textContent=
     "WAIT";
 
-  document.getElementById("signal").className =
-    "signal-name wait";
+  document.getElementById("signal").className=
+    "signalName wait";
 
-  document.getElementById("signalReason").textContent =
-    "Analyze the market to generate a signal.";
+  document.getElementById("reason").textContent=
+    "Analyze the market to calculate a signal.";
 
+  document.getElementById("confidence").textContent=
+    "0%";
+
+  document.getElementById("confidenceBar").style.width=
+    "0%";
 }
 
-setInterval(function() {
+setInterval(()=>{
 
-  let pair =
+  let pair=
     document.getElementById("pair").value;
 
-  prices[pair] =
-    randomWalk(prices[pair], pair);
+  currentPrice=
+    currentPrice+
+    (Math.random()-.5)*
+    volatility(pair);
 
-  document.getElementById("price").textContent =
-    formatPrice(prices[pair], pair);
+  prices[pair]=currentPrice;
 
-}, 3000);
+  document.getElementById("price").textContent=
+    format(currentPrice,pair);
+
+},3000);
+
+window.addEventListener(
+  "resize",
+  ()=>{
+    if(marketData.length)
+      drawChart(
+        marketData,
+        document.getElementById("pair").value
+      );
+  }
+);
+
+analyze();
 
 </script>
 
 </body>
-        </html>
+      </html>
